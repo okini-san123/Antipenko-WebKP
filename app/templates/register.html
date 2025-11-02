@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Регистрация</h2>
+
+<div class="alert alert-info">
+    <strong>Требования к паролю:</strong>
+    <ul class="mb-0">
+        <li>Не менее 8 символов</li>
+        <li>Не более 128 символов</li>
+        <li>Как минимум одна заглавная и одна строчная буква</li>
+        <li>Только латинские или кириллические буквы</li>
+        <li>Как минимум одна цифра (только арабские)</li>
+        <li>Без пробелов</li>
+        <li>Допустимые специальные символы: ~ ! ? @ # $ % ^ & * _ - + ( ) [ ] { } > < / \ | " ' . , : ;</li>
+    </ul>
+</div>
+
+<form method="post">
+  {{ form.hidden_tag() }}
+  
+  <div class="mb-3">
+    {{ form.username.label }}
+    {{ form.username(class='form-control') }}
+    {% for error in form.username.errors %}
+      <span class="text-danger">{{ error }}</span>
+    {% endfor %}
+  </div>
+  
+  <div class="mb-3">
+    {{ form.password.label }}
+    {{ form.password(class='form-control', placeholder='Введите пароль, соответствующий требованиям выше') }}
+    {% for error in form.password.errors %}
+      <span class="text-danger">{{ error }}</span>
+    {% endfor %}
+  </div>
+  
+  <div class="mb-3">
+    {{ form.full_name.label }}
+    {{ form.full_name(class='form-control') }}
+    {% for error in form.full_name.errors %}
+      <span class="text-danger">{{ error }}</span>
+    {% endfor %}
+  </div>
+  
+  <div class="mb-3">
+    {{ form.phone.label }}
+    {{ form.phone(class='form-control') }}
+    {% for error in form.phone.errors %}
+      <span class="text-danger">{{ error }}</span>
+    {% endfor %}
+  </div>
+  
+  <div class="mb-3">
+    {{ form.email.label }}
+    {{ form.email(class='form-control') }}
+    {% for error in form.email.errors %}
+      <span class="text-danger">{{ error }}</span>
+    {% endfor %}
+  </div>
+  
+  <button class="btn btn-primary">{{ form.submit.label }}</button>
+</form>
+{% endblock %}

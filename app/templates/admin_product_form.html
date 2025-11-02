@@ -1,0 +1,364 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if product %}Редактировать товар{% else %}Добавить товар{% endif %}</h2>
+
+<form method="post" enctype="multipart/form-data">
+  {{ form.hidden_tag() }}
+  
+  <div class="row">
+    <div class="col-md-6">
+      <h4>Основная информация</h4>
+      
+      <div class="mb-3">
+        {{ form.name.label }}
+        {{ form.name(class="form-control") }}
+        {% for error in form.name.errors %}
+          <span class="text-danger">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.category.label }}
+        {{ form.category(class="form-select", id="categorySelect") }}
+        {% for error in form.category.errors %}
+          <span class="text-danger">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.description.label }}
+        {{ form.description(class="form-control", rows="3") }}
+        {% for error in form.description.errors %}
+          <span class="text-danger">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.price.label }}
+        {{ form.price(class="form-control") }}
+        {% for error in form.price.errors %}
+          <span class="text-danger">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.stock.label }}
+        {{ form.stock(class="form-control") }}
+        {% for error in form.stock.errors %}
+          <span class="text-danger">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <div class="mb-3">
+        {{ form.image.label }}
+        {{ form.image(class="form-control") }}
+        {% if product and product.image %}
+          <div class="mt-2">
+            <small>Текущее изображение: {{ product.image }}</small>
+            <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}" class="img-thumbnail mt-1" style="max-height: 100px;">
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <h4>Характеристики</h4>
+      
+      <!-- Общие характеристики -->
+      <div class="mb-3">
+        {{ form.brand.label }}
+        {{ form.brand(class="form-control") }}
+        {% for error in form.brand.errors %}
+          <span class="text-danger">{{ error }}</span>
+        {% endfor %}
+      </div>
+
+      <!-- CPU характеристики -->
+      <div id="cpuSpecs" class="category-specs" style="display: none;">
+        <h5>Характеристики процессора</h5>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.cpu_cores.label }}
+              {{ form.cpu_cores(class="form-control") }}
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.cpu_threads.label }}
+              {{ form.cpu_threads(class="form-control") }}
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.cpu_base_clock.label }}
+              {{ form.cpu_base_clock(class="form-control") }}
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.cpu_boost_clock.label }}
+              {{ form.cpu_boost_clock(class="form-control") }}
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          {{ form.cpu_socket.label }}
+          {{ form.cpu_socket(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.cpu_cache.label }}
+          {{ form.cpu_cache(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.cpu_tdp.label }}
+          {{ form.cpu_tdp(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.cpu_integrated_graphics.label }}
+          {{ form.cpu_integrated_graphics(class="form-control") }}
+        </div>
+      </div>
+
+      <!-- GPU характеристики -->
+      <div id="gpuSpecs" class="category-specs" style="display: none;">
+        <h5>Характеристики видеокарты</h5>
+        <div class="mb-3">
+          {{ form.gpu_chipset.label }}
+          {{ form.gpu_chipset(class="form-control") }}
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.gpu_vram_gb.label }}
+              {{ form.gpu_vram_gb(class="form-control") }}
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.gpu_memory_bus.label }}
+              {{ form.gpu_memory_bus(class="form-control") }}
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          {{ form.gpu_memory_type.label }}
+          {{ form.gpu_memory_type(class="form-control") }}
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.gpu_base_clock.label }}
+              {{ form.gpu_base_clock(class="form-control") }}
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.gpu_boost_clock.label }}
+              {{ form.gpu_boost_clock(class="form-control") }}
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          {{ form.gpu_tdp.label }}
+          {{ form.gpu_tdp(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.gpu_ports.label }}
+          {{ form.gpu_ports(class="form-control") }}
+        </div>
+      </div>
+
+      <!-- Motherboard характеристики -->
+      <div id="mbSpecs" class="category-specs" style="display: none;">
+        <h5>Характеристики материнской платы</h5>
+        <div class="mb-3">
+          {{ form.mb_chipset.label }}
+          {{ form.mb_chipset(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.mb_socket.label }}
+          {{ form.mb_socket(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.mb_form_factor.label }}
+          {{ form.mb_form_factor(class="form-select") }}
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.mb_memory_slots.label }}
+              {{ form.mb_memory_slots(class="form-control") }}
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="mb-3">
+              {{ form.mb_max_memory.label }}
+              {{ form.mb_max_memory(class="form-control") }}
+            </div>
+          </div>
+        </div>
+        <div class="mb-3">
+          {{ form.mb_memory_type.label }}
+          {{ form.mb_memory_type(class="form-control") }}
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <div class="mb-3">
+              {{ form.mb_pcie_slots.label }}
+              {{ form.mb_pcie_slots(class="form-control") }}
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="mb-3">
+              {{ form.mb_sata_ports.label }}
+              {{ form.mb_sata_ports(class="form-control") }}
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="mb-3">
+              {{ form.mb_m2_slots.label }}
+              {{ form.mb_m2_slots(class="form-control") }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RAM характеристики -->
+      <div id="ramSpecs" class="category-specs" style="display: none;">
+        <h5>Характеристики оперативной памяти</h5>
+        <div class="mb-3">
+          {{ form.ram_memory_type.label }}
+          {{ form.ram_memory_type(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.ram_capacity_gb.label }}
+          {{ form.ram_capacity_gb(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.ram_speed_mhz.label }}
+          {{ form.ram_speed_mhz(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.ram_latency.label }}
+          {{ form.ram_latency(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.ram_voltage.label }}
+          {{ form.ram_voltage(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.ram_modules.label }}
+          {{ form.ram_modules(class="form-control") }}
+        </div>
+      </div>
+
+      <!-- Case характеристики -->
+      <div id="caseSpecs" class="category-specs" style="display: none;">
+        <h5>Характеристики корпуса</h5>
+        <div class="mb-3">
+          {{ form.case_form_factor.label }}
+          {{ form.case_form_factor(class="form-select") }}
+        </div>
+        <div class="mb-3">
+          {{ form.case_color.label }}
+          {{ form.case_color(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.case_dimensions.label }}
+          {{ form.case_dimensions(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.case_material.label }}
+          {{ form.case_material(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.case_drive_bays.label }}
+          {{ form.case_drive_bays(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.case_expansion_slots.label }}
+          {{ form.case_expansion_slots(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.case_front_panel_usb.label }}
+          {{ form.case_front_panel_usb(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.case_fans_included.label }}
+          {{ form.case_fans_included(class="form-control") }}
+        </div>
+      </div>
+
+      <!-- PSU характеристики -->
+      <div id="psuSpecs" class="category-specs" style="display: none;">
+        <h5>Характеристики блока питания</h5>
+        <div class="mb-3">
+          {{ form.psu_wattage.label }}
+          {{ form.psu_wattage(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.psu_efficiency.label }}
+          {{ form.psu_efficiency(class="form-select") }}
+        </div>
+        <div class="mb-3">
+          {{ form.psu_modular.label }}
+          {{ form.psu_modular(class="form-select") }}
+        </div>
+        <div class="mb-3">
+          {{ form.psu_form_factor.label }}
+          {{ form.psu_form_factor(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.psu_connectors.label }}
+          {{ form.psu_connectors(class="form-control") }}
+        </div>
+        <div class="mb-3">
+          {{ form.psu_fan_size.label }}
+          {{ form.psu_fan_size(class="form-control") }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <button class="btn btn-primary">{{ form.submit.label }}</button>
+    <a href="{{ url_for('admin.products_list') }}" class="btn btn-secondary">Отмена</a>
+  </div>
+</form>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const categorySelect = document.getElementById('categorySelect');
+  const categorySpecs = document.querySelectorAll('.category-specs');
+  
+  function updateCategorySpecs() {
+    // Скрываем все спецификации
+    categorySpecs.forEach(spec => {
+      spec.style.display = 'none';
+    });
+    
+    // Показываем соответствующие спецификации
+    const category = categorySelect.value;
+    if (category === 'CPU') {
+      document.getElementById('cpuSpecs').style.display = 'block';
+    } else if (category === 'GPU') {
+      document.getElementById('gpuSpecs').style.display = 'block';
+    } else if (category === 'Motherboard') {
+      document.getElementById('mbSpecs').style.display = 'block';
+    } else if (category === 'RAM') {
+      document.getElementById('ramSpecs').style.display = 'block';
+    } else if (category === 'Case') {
+      document.getElementById('caseSpecs').style.display = 'block';
+    } else if (category === 'PSU') {
+      document.getElementById('psuSpecs').style.display = 'block';
+    }
+  }
+  
+  categorySelect.addEventListener('change', updateCategorySpecs);
+  updateCategorySpecs(); // Инициализация при загрузке
+});
+</script>
+{% endblock %}

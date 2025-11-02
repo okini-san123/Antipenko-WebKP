@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Профиль {{ user.username }}</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Личная информация</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>ФИО:</strong> {{ user.full_name }}</p>
+                <p><strong>Телефон:</strong> {{ user.phone }}</p>
+                {% if user.email %}
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                {% endif %}
+                <div class="mt-3">
+                    <a href="{{ url_for('users.profile_edit') }}" class="btn btn-primary btn-sm">Редактировать данные</a>
+                    <a href="{{ url_for('users.change_password') }}" class="btn btn-outline-primary btn-sm">Сменить пароль</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>История заказов</h4>
+{% if orders %}
+    <div class="list-group">
+        {% for order in orders %}
+            <div class="list-group-item">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">Заказ #{{ order.id }}</h5>
+                    <small>{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</small>
+                </div>
+                <p class="mb-1"><strong>Сумма:</strong> {{ order.total_amount }} руб.</p>
+                <p class="mb-1"><strong>Статус:</strong> {{ order.status }}</p>
+                {% if order.address %}
+                    <p class="mb-1"><strong>Адрес доставки:</strong> {{ order.address }}</p>
+                {% endif %}
+                <small><strong>Товары:</strong>
+                    {% for item in order.items %}
+                        {{ item.product.name }} ({{ item.quantity }} × {{ item.unit_price }} руб.){% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                </small>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>Заказов пока нет.</p>
+{% endif %}
+{% endblock %}

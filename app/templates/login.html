@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Вход</h2>
+
+<div class="alert alert-info">
+    <strong>Напоминание:</strong> Пароль должен соответствовать требованиям безопасности:
+    минимум 8 символов, заглавные и строчные буквы, цифры, без пробелов.
+</div>
+
+<form method="post">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+        {{ form.username.label }}
+        {{ form.username(class='form-control') }}
+    </div>
+    <div class="mb-3">
+        {{ form.password.label }}
+        {{ form.password(class='form-control') }}
+    </div>
+    <button class="btn btn-primary">{{ form.submit.label }}</button>
+</form>
+{% endblock %}

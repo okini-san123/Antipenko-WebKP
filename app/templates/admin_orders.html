@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Заказы</h2>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Пользователь</th>
+      <th>Сумма</th>
+      <th>Статус</th>
+      <th>Дата</th>
+      <th>Действие</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for o in orders %}
+      <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.user.username if o.user else 'Guest' }}</td>
+        <td>{{ o.total_amount }}</td>
+        <td>{{ o.status }}</td>
+        <td>{{ o.created_at }}</td>
+        <td>
+          <a href="{{ url_for('admin.order_view', order_id=o.id) }}" class="btn btn-sm btn-outline-primary">Просмотр</a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

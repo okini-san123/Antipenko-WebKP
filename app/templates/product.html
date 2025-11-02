@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    {% if product.image %}
+      <img src="{{ url_for('static', filename='uploads/' ~ product.image) }}" class="img-fluid rounded">
+    {% else %}
+      <div class="bg-light d-flex align-items-center justify-content-center rounded" style="height: 300px;">
+        <span class="text-muted">Изображение отсутствует</span>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="col-md-6">
+    <h2>{{ product.name }}</h2>
+    <p class="text-muted">{{ product.description }}</p>
+    <div class="mb-3">
+      <span class="badge bg-primary">{{ product.category }}</span>
+    </div>
+    <p><strong>Цена:</strong> <span class="h4 text-success">{{ product.price }} руб.</span></p>
+    <p><strong>В наличии:</strong> 
+      {% if product.stock > 0 %}
+        <span class="text-success">{{ product.stock }} шт.</span>
+      {% else %}
+        <span class="text-danger">Нет в наличии</span>
+      {% endif %}
+    </p>
+
+    {% if product.specs %}
+      <div class="mt-4">
+        <h5>Характеристики</h5>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <tbody>
+              {% for key, value in product.specs.items() %}
+                <tr>
+                  <td><strong>{{ translate_spec_key(key) }}</strong></td>
+                  <td>{{ translate_spec_value(key, value) }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+
+    {% if product.stock > 0 %}
+      <form action="{{ url_for('products.cart_add', product_id=product.id) }}" method="post" class="mt-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+        <div class="row g-2 align-items-center">
+          <div class="col-auto">
+            <label for="quantity" class="form-label">Количество:</label>
+          </div>
+          <div class="col-auto">
+            <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control" style="width: 100px;">
+          </div>
+          <div class="col-auto">
+            <button class="btn btn-success btn-lg">Добавить в корзину</button>
+          </div>
+        </div>
+      </form>
+    {% else %}
+      <button class="btn btn-secondary btn-lg mt-4" disabled>Нет в наличии</button>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Заказ #{{ order.id }}</h2>
+<p><strong>Пользователь:</strong> {{ order.user.username if order.user else 'Guest' }}</p>
+<p><strong>Сумма:</strong> {{ order.total_amount }}</p>
+<p><strong>Дата:</strong> {{ order.created_at }}</p>
+
+<h4>Позиции</h4>
+<ul>
+  {% for it in order.items %}
+    <li>{{ it.product.name }} — {{ it.quantity }} × {{ it.unit_price }} = {{ it.quantity * it.unit_price }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}
